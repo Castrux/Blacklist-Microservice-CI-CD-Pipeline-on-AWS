@@ -7,8 +7,8 @@
   ],
   "cpu": "256",
   "memory": "512",
-  "executionRoleArn": "arn:aws:iam::196659290533:role/ecsTaskExecutionRole",
-  "taskRoleArn": "arn:aws:iam::196659290533:role/blacklistEcsTaskRole",
+  "executionRoleArn": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<AWS_ACCOUNT_ID>:role/blacklistEcsTaskRole",
   "containerDefinitions": [
     {
       "name": "blacklist-container",
@@ -23,12 +23,16 @@
       ],
       "environment": [
         {
+          "name": "AWS_REGION",
+          "value": "us-east-2"
+        },
+        {
           "name": "DB_SECRET_ARN",
-          "value": "arn:aws:secretsmanager:us-east-2:196659290533:secret:blacklist/database-W0848O"
+          "value": "blacklist/database"
         },
         {
           "name": "JWT_SECRET_ARN",
-          "value": "arn:aws:secretsmanager:us-east-2:196659290533:secret:blacklist/jwt-mUOGsl"
+          "value": "blacklist/jwt"
         }
       ],
       "logConfiguration": {

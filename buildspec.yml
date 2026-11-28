@@ -3,7 +3,6 @@
 env:
   variables:
     AWS_DEFAULT_REGION: us-east-2
-    AWS_ACCOUNT_ID: "196659290533"
     IMAGE_REPO_NAME: blacklist-microservice
 
 phases:
@@ -18,6 +17,8 @@ phases:
     commands:
       - echo "Iniciando pruebas unitarias"
       - mkdir -p reports
+      # Account ID tomado del ARN del build: el buildspec funciona en cualquier cuenta
+      - AWS_ACCOUNT_ID=$(echo "$CODEBUILD_BUILD_ARN" | cut -d ':' -f 5)
       - echo "Autenticando Docker en Amazon ECR"
       - AWS_ECR_URI="$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com"
       - aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$AWS_ECR_URI"
@@ -40,6 +41,7 @@ phases:
           docker push "$REPOSITORY_URI:$IMAGE_TAG"
           docker push "$REPOSITORY_URI:latest"
           printf '{"ImageURI":"%s"}' "$REPOSITORY_URI:$IMAGE_TAG" > imageDetail.json
+          sed -i "s/<AWS_ACCOUNT_ID>/$AWS_ACCOUNT_ID/g" taskdef.json
         else
           echo "La compilacion fallo. No se publica la imagen."
           exit 1
