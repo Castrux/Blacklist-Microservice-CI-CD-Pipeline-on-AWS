@@ -131,3 +131,26 @@ def get_jwt_secret_key() -> str:
             "Define JWT_SECRET_KEY en .env (local) o JWT_SECRET_ARN (AWS)"
         )
     return jwt_secret
+
+
+def get_newrelic_license_key() -> str | None:
+    """
+    Local: usa NEW_RELIC_LICENSE_KEY del archivo .env.
+    AWS (ECS/Beanstalk): si existe NEW_RELIC_SECRET_ARN, lee Secrets Manager
+    (texto plano o JSON con la clave NEW_RELIC_LICENSE_KEY).
+    """
+    secret_arn = os.environ.get("NEW_RELIC_SECRET_ARN")
+    if secret_arn:
+        secret = _load_secret(secret_arn)
+        if isinstance(secret, str) and secret:
+            return secret
+        if isinstance(secret, dict):
+            value = secret.get("NEW_RELIC_LICENSE_KEY")
+            if isinstance(value, str) and value:
+                return value
+        raise RuntimeError(
+            "El secreto de New Relic debe ser texto plano o JSON con "
+            "la propiedad NEW_RELIC_LICENSE_KEY"
+        )
+
+    return os.environ.get("NEW_RELIC_LICENSE_KEY")
