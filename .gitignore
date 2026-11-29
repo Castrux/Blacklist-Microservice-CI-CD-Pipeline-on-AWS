@@ -28,5 +28,10 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Paquetes de despliegue para Beanstalk
+# Paquetes de despliegue
 *.zip
+
+# Variantes de build local y certificados (no subir al repo)
+Dockerfile.local
+Dockerfile_Local*
+*.crt

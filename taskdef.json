@@ -33,6 +33,14 @@
         {
           "name": "JWT_SECRET_ARN",
           "value": "blacklist/jwt"
+        },
+        {
+          "name": "NEW_RELIC_SECRET_ARN",
+          "value": "blacklist/newrelic"
+        },
+        {
+          "name": "NEW_RELIC_APP_NAME",
+          "value": "blacklist-microservice-prod"
         }
       ],
       "logConfiguration": {

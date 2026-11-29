@@ -6,8 +6,11 @@ import pytest
 os.environ["DATABASE_URL"] = "sqlite:///:memory:"
 os.environ["JWT_SECRET_KEY"] = "test-secret-key-with-at-least-32-bytes"
 # Evita que las pruebas lean Secrets Manager si el entorno (p. ej. CodeBuild) define los ARN
+# y que el agente de New Relic no envie telemetria durante las pruebas
 os.environ.pop("DB_SECRET_ARN", None)
 os.environ.pop("JWT_SECRET_ARN", None)
+os.environ.pop("NEW_RELIC_SECRET_ARN", None)
+os.environ.pop("NEW_RELIC_LICENSE_KEY", None)
 
 from app.app import app
 from app.models.models import db
